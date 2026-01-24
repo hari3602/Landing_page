@@ -1,18 +1,27 @@
 export default function FAQ() {
   const faqs = [
-    "Can I cancel anytime?",
-    "Do you offer refunds?",
-    "Is this a one-time payment?"
+    {
+      q: "Is this a one-time payment?",
+      a: "No. NymForge is subscription-based to support continuous improvements."
+    },
+    {
+      q: "Do you offer refunds?",
+      a: "Yes. Full refund within 14 days."
+    },
+    {
+      q: "Can I cancel anytime?",
+      a: "Absolutely. No lock-ins."
+    }
   ];
 
   return (
     <section className="py-24 px-6 max-w-4xl mx-auto">
-      {faqs.map(q => (
-        <details key={q} className="border-b py-4">
-          <summary className="font-medium cursor-pointer">{q}</summary>
-          <p className="mt-2 text-gray-600">
-            Yes. We keep it simple and transparent.
-          </p>
+      {faqs.map(f => (
+        <details key={f.q} className="border-b py-4">
+          <summary className="font-medium cursor-pointer">
+            {f.q}
+          </summary>
+          <p className="mt-2 text-gray-600">{f.a}</p>
         </details>
       ))}
     </section>
